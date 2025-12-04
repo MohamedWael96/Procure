@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Contact - F1 Project</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header>
+        <h1 style="--chars:20;">Contact Us</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="data.html">Data</a></li>
+                <li><a href="display.html">Display</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="logout.html" id="logout">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="contact-container">
+        <div class="contact-card">
+            <h2>Get in Touch</h2>
+            <p>Have any questions? We'd love to hear from you.</p>
+            
+            <div class="contact-info">
+                <div class="info-item">
+                    <h3>Email</h3>
+                    <p><a href="mailto:contact@f1project.com">contact@f1project.com</a></p>
+                </div>
+                <div class="info-item">
+                    <h3>Phone</h3>
+                    <p><a href="tel:+1234567890">+1 (234) 567-890</a></p>
+                </div>
+                <div class="info-item">
+                    <h3>Address</h3>
+                    <p>123 F1 Street<br>Racing City, RC 12345</p>
+                </div>
+            </div>
+
+            <form class="contact-form" action="#" method="post" aria-label="Contact form">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input id="name" name="name" type="text" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Your Email</label>
+                    <input id="email" name="email" type="email" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+
+                <button type="submit" class="form-submit">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Auth check and logout handler (same as index.html)
+        (function(){
+            try {
+                var signed = localStorage.getItem('signedIn');
+                if(!signed || signed !== '1'){
+                    window.location.href = 'sign.html';
+                }
+            } catch(e){
+                window.location.href = 'sign.html';
+            }
+
+            var logout = document.getElementById('logout');
+            if(logout){
+                logout.addEventListener('click', function(e){
+                    e.preventDefault();
+                    try{ localStorage.removeItem('signedIn'); }catch(e){}
+                    window.location.href = 'logout.html';
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>F1 Project</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Welcome to the F1 Project</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="data.html">Data</a></li>
+                <li><a href="display.html">Display</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="logout.html" id="logout">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="div">
+        <section class="cards">
+            <article class="card">
+                <img src="https://via.placeholder.com/300x180.png?text=Image+1" alt="Image 1">
+                <div class="details">
+                    <p>Card 1 details go here. Short description.</p>
+                </div>
+                <button class="submit">Submit</button>
+            </article>
+
+            <article class="card">
+                <img src="https://via.placeholder.com/300x180.png?text=Image+2" alt="Image 2">
+                <div class="details">
+                    <p>Card 2 details go here. Short description.</p>
+                </div>
+                <button class="submit">Submit</button>
+            </article>
+
+                <article class="card">
+                    <img src="https://via.placeholder.com/300x180.png?text=Image+3" alt="Image 3">
+                    <div class="details">
+                        <p>Card 3 details go here. Short description.</p>
+                    </div>
+                    <button class="submit">Submit</button>
+                </article>
+
+                <article class="card">
+                    <img src="https://via.placeholder.com/300x180.png?text=Image+4" alt="Image 4">
+                    <div class="details">
+                        <p>Card 4 details go here. Short description.</p>
+                    </div>
+                    <button class="submit">Submit</button>
+                </article>
+
+                <article class="card">
+                    <img src="https://via.placeholder.com/300x180.png?text=Image+5" alt="Image 5">
+                    <div class="details">
+                        <p>Card 5 details go here. Short description.</p>
+                    </div>
+                    <button class="submit">Submit</button>
+                </article>
+                <article class="card">
+                    <img src="https://via.placeholder.com/300x180.png?text=Image+6" alt="Image 6">
+                    <div class="details">
+                        <p>Card 6 details go here. Short description.</p>
+                    </div>
+                    <button class="submit">Submit</button>
+                </article>
+
+                <article class="card">
+                    <img src="https://via.placeholder.com/300x180.png?text=Image+7" alt="Image 7">
+                    <div class="details">
+                        <p>Card 7 details go here. Short description.</p>
+                    </div>
+                    <button class="submit">Submit</button>
+                </article>
+
+                <article class="card">
+                    <img src="https://via.placeholder.com/300x180.png?text=Image+8" alt="Image 8">
+                    <div class="details">
+                        <p>Card 8 details go here. Short description.</p>
+                    </div>
+                    <button class="submit">Submit</button>
+                </article>
+        </section>
+    </div>
+
+    <script>
+        (function(){
+            try {
+                var signed = localStorage.getItem('signedIn');
+                if(!signed || signed !== '1'){
+                    window.location.href = 'sign.html';
+                    return;
+                }
+            } catch(e){
+                window.location.href = 'sign.html';
+                return;
+            }
+
+            var logout = document.getElementById('logout');
+            if(logout){
+                logout.addEventListener('click', function(e){
+                    e.preventDefault();
+                    try{ localStorage.removeItem('signedIn'); }catch(e){}
+                    window.location.href = 'logout.html';
+                });
+            }
+        })();
+    </script>
+
+
+</body>
+
+
+</html>

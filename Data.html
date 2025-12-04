@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Data Management - F1 Project</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header>
+        <h1 style="--chars:20;">Data Management</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="data.html">Data</a></li>
+                <li><a href="display.html">Display</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="logout.html" id="logout">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="data-container">
+        <div class="data-form-section">
+            <h2>Add New Record</h2>
+            <form id="dataForm" class="data-form">
+                <div class="form-group">
+                    <label for="tender">Tender</label>
+                    <input id="tender" name="tender" type="text" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="pr">PR (Numeric - 10 digits max)</label>
+                    <input id="pr" name="pr" type="number" min="0" max="9999999999" required placeholder="0000000000" />
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Date</label>
+                    <input id="date" name="date" type="date" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="po">PO</label>
+                    <input id="po" name="po" type="text" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="paymentType">Payment (VAT)</label>
+                    <select id="paymentType" name="paymentType">
+                        <option value="including">Including VAT</option>
+                        <option value="excluding">Excluding VAT</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="currency">Currency</label>
+                    <select id="currency" name="currency" required>
+                        <option value="USD">USD - US Dollar</option>
+                        <option value="EUR">EUR - Euro</option>
+                        <option value="GBP">GBP - British Pound</option>
+                        <option value="JPY">JPY - Japanese Yen</option>
+                        <option value="CNY">CNY - Chinese Yuan</option>
+                        <option value="AUD">AUD - Australian Dollar</option>
+                        <option value="CAD">CAD - Canadian Dollar</option>
+                        <option value="CHF">CHF - Swiss Franc</option>
+                        <option value="INR">INR - Indian Rupee</option>
+                        <option value="BRL">BRL - Brazilian Real</option>
+                        <option value="MXN">MXN - Mexican Peso</option>
+                        <option value="ZAR">ZAR - South African Rand</option>
+                        <option value="SGD">SGD - Singapore Dollar</option>
+                        <option value="HKD">HKD - Hong Kong Dollar</option>
+                        <option value="KRW">KRW - South Korean Won</option>
+                        <option value="RUB">RUB - Russian Ruble</option>
+                        <option value="TRY">TRY - Turkish Lira</option>
+                        <option value="AED">AED - UAE Dirham</option>
+                        <option value="SAR">SAR - Saudi Riyal</option>
+                        <option value="NZD">NZD - New Zealand Dollar</option>
+                        <option value="THB">THB - Thai Baht</option>
+                        <option value="MYR">MYR - Malaysian Ringgit</option>
+                        <option value="PHP">PHP - Philippine Peso</option>
+                        <option value="VND">VND - Vietnamese Dong</option>
+                        <option value="IDR">IDR - Indonesian Rupiah</option>
+                        <option value="EGP">EGP - Egyptian Pound</option>
+                        <option value="NGN">NGN - Nigerian Naira</option>
+                        <option value="PLN">PLN - Polish Zloty</option>
+                        <option value="CZK">CZK - Czech Koruna</option>
+                        <option value="HUF">HUF - Hungarian Forint</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="totalCost">Total Cost</label>
+                    <input id="totalCost" name="totalCost" type="number" min="0" step="0.01" placeholder="0.00" required />
+                </div>
+
+
+                <div class="form-group">
+                    <label for="vendorName">Vendor Name</label>
+                    <input id="vendorName" name="vendorName" type="text" required />
+                </div>
+                
+                <div class="form-group">
+                    <label for="buyerName"> Buyer</label>
+                    <input id="buyerName" name="buyerName" type="text" required />
+                </div>
+
+                <button type="submit" class="form-submit">Add Record</button>
+            </form>
+        </div>
+
+        <div class="data-table-section">
+            <h2>Records</h2>
+            <div class="table-wrapper">
+                <table id="dataTable" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Tender</th>
+                            <th>PR</th>
+                            <th>Date</th>
+                            <th>PO</th>
+                            <th>Buyer Name</th>
+                            <th>Vendor Name</th>
+                            <th>Payment</th>
+                            <th>Currency</th>
+                            <th>Total Cost</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Records will be populated by data.js -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden modal for editing records -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Edit Record</h2>
+            <form id="editForm" class="data-form">
+                <div class="form-group">
+                    <label for="editTender">Tender</label>
+                    <input id="editTender" name="tender" type="text" required />
+                </div>
+                <div class="form-group">
+                    <label for="editPr">PR</label>
+                    <input id="editPr" name="pr" type="number" min="0" max="9999999999" required />
+                </div>
+                <div class="form-group">
+                    <label for="editDate">Date</label>
+                    <input id="editDate" name="date" type="date" required />
+                </div>
+                <div class="form-group">
+                    <label for="editPo">PO</label>
+                    <input id="editPo" name="po" type="text" required />
+                </div>
+                <div class="form-group">
+                    <label for="editPaymentType">Payment (VAT)</label>
+                    <select id="editPaymentType" name="paymentType">
+                        <option value="including">Including VAT</option>
+                        <option value="excluding">Excluding VAT</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="editCurrency">Currency</label>
+                    <select id="editCurrency" name="currency" required>
+                        <option value="USD">USD - US Dollar</option>
+                        <option value="EUR">EUR - Euro</option>
+                        <option value="GBP">GBP - British Pound</option>
+                        <option value="JPY">JPY - Japanese Yen</option>
+                        <option value="CNY">CNY - Chinese Yuan</option>
+                        <option value="AUD">AUD - Australian Dollar</option>
+                        <option value="CAD">CAD - Canadian Dollar</option>
+                        <option value="CHF">CHF - Swiss Franc</option>
+                        <option value="INR">INR - Indian Rupee</option>
+                        <option value="BRL">BRL - Brazilian Real</option>
+                        <option value="MXN">MXN - Mexican Peso</option>
+                        <option value="ZAR">ZAR - South African Rand</option>
+                        <option value="SGD">SGD - Singapore Dollar</option>
+                        <option value="HKD">HKD - Hong Kong Dollar</option>
+                        <option value="KRW">KRW - South Korean Won</option>
+                        <option value="RUB">RUB - Russian Ruble</option>
+                        <option value="TRY">TRY - Turkish Lira</option>
+                        <option value="AED">AED - UAE Dirham</option>
+                        <option value="SAR">SAR - Saudi Riyal</option>
+                        <option value="NZD">NZD - New Zealand Dollar</option>
+                        <option value="THB">THB - Thai Baht</option>
+                        <option value="MYR">MYR - Malaysian Ringgit</option>
+                        <option value="PHP">PHP - Philippine Peso</option>
+                        <option value="VND">VND - Vietnamese Dong</option>
+                        <option value="IDR">IDR - Indonesian Rupiah</option>
+                        <option value="EGP">EGP - Egyptian Pound</option>
+                        <option value="NGN">NGN - Nigerian Naira</option>
+                        <option value="PLN">PLN - Polish Zloty</option>
+                        <option value="CZK">CZK - Czech Koruna</option>
+                        <option value="HUF">HUF - Hungarian Forint</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="editTotalCost">Total Cost</label>
+                    <input id="editTotalCost" name="totalCost" type="number" min="0"  placeholder="0.00" required />
+                </div>
+                <div class="form-group">
+                    <label for="editBuyerName">Buyer Name</label>
+                    <input id="editBuyerName" name="buyerName" type="text" required />
+                </div>
+                <div class="form-group">
+                    <label for="editVendorName">Vendor Name</label>
+                    <input id="editVendorName" name="vendorName" type="text" required />
+                </div>
+                <button type="submit" class="form-submit">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script>
+        // Auth check and logout handler (same as index.html)
+        (function(){
+            try {
+                var signed = localStorage.getItem('signedIn');
+                if(!signed || signed !== '1'){
+                    window.location.href = 'sign.html';
+                }
+            } catch(e){
+                window.location.href = 'sign.html';
+            }
+
+            var logout = document.getElementById('logout');
+            if(logout){
+                logout.addEventListener('click', function(e){
+                    e.preventDefault();
+                    try{ localStorage.removeItem('signedIn'); }catch(e){}
+                    window.location.href = 'logout.html';
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

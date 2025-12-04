@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Sign In - F1 Project</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<div class="signin-wrapper">
+		<form class="signin-card" action="#" method="post" aria-label="Sign in form">
+			<header class="signin-header" style="text-align:center;margin-top:10px;margin-bottom:10px;">
+				
+				<h1 style="--chars:25;margin-top:10px;">Welcome to the F1 Project</h1>
+			</header>
+			<h2>Sign In</h2>
+
+			<label for="username">Username</label>
+			<input id="username" name="username" type="text" required autocomplete="username" />
+
+			<label for="password">Password</label>
+			<input id="password" name="password" type="password" required autocomplete="current-password" />
+
+			<div class="error" aria-live="polite" style="color: #ffb3b3; height:1.2rem; font-size:0.95rem"></div>
+			<button type="submit" class="signin-btn">Submit</button>
+		</form>
+	</div>
+
+	<script src="data.js"></script>
+</body>
+</html>

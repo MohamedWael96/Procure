@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Display Data - F1 Project</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Display Data</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="data.html">Data</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="logout.html" id="logout">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main style="padding:2rem;max-width:900px;margin:0 auto;">
+       <p id="summary" style="font-size:1.05rem;color:var(--muted,#444)">Loading...</p>
+    <div id="filters" style="margin:1rem 0 1.5rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.5rem;">
+      <input id="filterBuyer" placeholder="Filter by Buyer Name" />
+      <input id="filterVendor" placeholder="Filter by Vendor Name" />
+      <input id="filterPO" placeholder="Filter by PO" />
+      <input id="filterPR" placeholder="Filter by PR" />
+      <button id="clearFilters" style="padding:0.5rem;border-radius:6px;">Clear</button>
+    </div>
+
+    <div id="counts" style="list-style:none;padding:0;margin-top:1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;">
+      <!-- counts populated here -->
+    </div>
+
+    <section style="margin-top:1.5rem;">
+      <h2>Records</h2>
+      <div class="table-wrapper">
+        <table id="displayTable" class="data-table" style="width:100%;border-collapse:collapse;">
+          <thead>
+            <tr>
+              <th>Tender</th>
+              <th>PR</th>
+              <th>Date</th>
+              <th>PO</th>
+              <th>Buyer Name</th>
+              <th>Vendor Name</th>
+              <th>Payment</th>
+              <th>Currency</th>
+              <th>Total Cost</th>
+            </tr>
+          </thead>
+          <tbody id="displayBody">
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function(){
+      const STORAGE_KEY = 'f1_data_records';
+      function safeParse(v){ try{ return JSON.parse(v||'[]'); }catch(e){ return []; } }
+      function escapeHtml(text){ if(!text) return ''; return String(text).replace(/[&<>\"']/g, m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":"&#039;" })[m]); }
+
+      const summary = document.getElementById('summary');
+      const ul = document.getElementById('counts');
+      const tbody = document.getElementById('displayBody');
+
+      const fBuyer = document.getElementById('filterBuyer');
+      const fVendor = document.getElementById('filterVendor');
+      const fPO = document.getElementById('filterPO');
+      const fPR = document.getElementById('filterPR');
+      const clearBtn = document.getElementById('clearFilters');
+
+      function load(){
+        return safeParse(localStorage.getItem(STORAGE_KEY));
+      }
+
+      function renderSummary(records){
+        const total = records.length;
+        const prCount = records.filter(r => r.pr !== undefined && String(r.pr).trim() !== '').length;
+        const poCount = records.filter(r => r.po !== undefined && String(r.po).trim() !== '').length;
+        const buyerNameCount = records.filter(r => r.buyerName !== undefined && String(r.buyerName).trim() !== '').length;
+        summary.textContent = `Total records: ${total}`;
+        ul.innerHTML = '';
+        [{label:'PR count', value:prCount},{label:'PO count', value:poCount},{label:'Buyer Name count', value:buyerNameCount}].forEach(it=>{
+          const li = document.createElement('li');
+          li.style.padding = '1rem'; li.style.border='1px solid rgba(0,0,0,0.08)'; li.style.borderRadius='8px'; li.style.background='rgba(255,255,255,0.6)';
+          li.innerHTML = `<strong style=\"display:block;font-size:1.25rem\">${it.value}</strong><span style=\"color:var(--muted,#666)\">${it.label}</span>`;
+          ul.appendChild(li);
+        });
+      }
+
+      function applyFilters(records){
+        const buyer = (fBuyer.value||'').trim().toLowerCase();
+        const vendor = (fVendor.value||'').trim().toLowerCase();
+        const po = (fPO.value||'').trim().toLowerCase();
+        const pr = (fPR.value||'').trim().toLowerCase();
+
+        return records.filter(r=>{
+          if(buyer && !(r.buyerName||'').toLowerCase().includes(buyer)) return false;
+          if(vendor && !(r.vendorName||'').toLowerCase().includes(vendor)) return false;
+          if(po && !(r.po||'').toLowerCase().includes(po)) return false;
+          if(pr && !(String(r.pr||'')).toLowerCase().includes(pr)) return false;
+          return true;
+        });
+      }
+
+      function renderTable(records){
+        tbody.innerHTML = '';
+        if(records.length === 0){
+          tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:1rem;">No records match the filters</td></tr>';
+          return;
+        }
+        records.forEach(r=>{
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${escapeHtml(r.tender)}</td>
+            <td>${(r.pr||'').toString().padStart(10,'0')}</td>
+            <td>${escapeHtml(r.date)}</td>
+            <td>${escapeHtml(r.po)}</td>
+            <td>${escapeHtml(r.buyerName)}</td>
+            <td>${escapeHtml(r.vendorName)}</td>
+            <td>${escapeHtml(r.paymentType||'')}</td>
+            <td>${escapeHtml(r.currency||'')}</td>
+            <td>${(r.currency ? escapeHtml(r.currency) + ' ' : '') + (r.totalCost !== undefined && !isNaN(r.totalCost) ? Number(r.totalCost).toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2}) : '')}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function refresh(){
+        const all = load();
+        renderSummary(all);
+        const filtered = applyFilters(all);
+        renderTable(filtered);
+      }
+
+      [fBuyer,fVendor,fPO,fPR].forEach(el=>el && el.addEventListener('input', refresh));
+      clearBtn.addEventListener('click', function(){ fBuyer.value=''; fVendor.value=''; fPO.value=''; fPR.value=''; refresh(); });
+
+      refresh();
+      
+    })();
+  </script>
+</body>
+</html>

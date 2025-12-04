@@ -1,0 +1,624 @@
+body {
+    padding: 6px 0;
+    /* animated multi-color background shifting slowly from light to dark */
+    background: linear-gradient(120deg, #f8fbff 0%, #d6f0ff 25%, #b1f5b4 50%, #6ec3ff 75%, #0ea5ff 100%);
+    background-size: 400% 400%;
+    animation: bgShift 22s ease-in-out infinite;
+}
+
+@keyframes bgShift {
+  0% {
+    background-position: 0% 50%;
+    filter: brightness(1);
+  }
+  50% {
+    background-position: 100% 50%;
+    filter: brightness(0.6);
+  }
+  100% {
+    background-position: 0% 50%;
+    filter: brightness(1);
+  }
+}
+
+/* Respect user preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  body { animation: none; background-size: cover; }
+}
+
+h1 {
+  /* keep the typing reveal left-to-right but center the whole block */
+  white-space: nowrap;
+  overflow: hidden;
+  display: block;
+  margin: 5px auto; /* centers the block horizontally */
+  text-align: left; /* ensure letters reveal from the left edge */
+  /* Adjust --chars to match the number of characters in your heading */
+  --chars: 30;
+  width: 0ch;
+  border-right: .12em solid rgba(0,0,0,0.8);
+  /* typingCycle: 10s total — typing happens during the first ~3s, then it holds,
+     then resets at the end of the 10s so the effect repeats every 10s */
+  animation: typingCycle 10s steps(var(--chars), end) infinite, blink-caret .75s step-end infinite;
+}
+
+@keyframes typingCycle {
+  0%   { width: 0ch; }
+  30%  { width: calc(var(--chars) * 1ch); }
+  99%  { width: calc(var(--chars) * 1ch); }
+  100% { width: 0ch; }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent; }
+  50% { border-color: rgba(0,0,0,0.8); }
+}
+
+nav {
+  display: flex;
+  justify-content: flex-end;
+  background-color: var(--nav-bg);
+  padding: 4px 0;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li {
+  margin: 5px 30px;
+}
+
+nav ul li a {
+  position: relative;
+  color: #000;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 18px;
+  transition: color 0.2s, transform 0.2s;
+  padding: 4px 0 10px 0;
+}
+
+nav ul li a:hover {
+  color: var(--hover-red);
+  transform: scale(1.05);
+}
+
+/* animated electric underline */
+nav ul li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, rgba(255,255,255,0.0) 0%, #fff 20%, var(--electric-blue) 50%, #fff 80%, rgba(255,255,255,0.0) 100%);
+  background-size: 200% 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  box-shadow: 0 0 8px rgba(46,163,255,0.6);
+  transition: transform 180ms ease;
+}
+
+nav ul li a:hover::after {
+  transform: scaleX(1);
+  animation: electric 600ms linear;
+}
+
+@keyframes electric {
+  0% { background-position: 0% 50%; filter: drop-shadow(0 0 0 rgba(255,255,255,0)); transform: skewX(0) translateY(0); }
+  20% { background-position: 30% 50%; transform: skewX(-8deg) translateY(-2px); }
+  40% { background-position: 60% 50%; transform: skewX(6deg) translateY(1px); }
+  60% { background-position: 90% 50%; transform: skewX(-4deg) translateY(-1px); }
+  80% { background-position: 120% 50%; transform: skewX(3deg) translateY(0); }
+  100% { background-position: 160% 50%; transform: skewX(0) translateY(0); }
+}
+.div
+{
+  display: flex;
+}
+section{
+  justify-content: space-around;
+}
+
+/* Cards layout */
+.cards {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  justify-items: center;
+  width: 100%;
+  padding: 1rem;
+}
+
+:root {
+  --card-percent: 20%;
+  --card-border: 2px;
+  --card-radius: 6px;
+  --hover-green: #00db07;
+  --hover-red: #ff4d4d;
+  --electric-blue: #2ea3ff;
+  --nav-bg: #ffffff;
+}
+
+.card {
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 5 / 6; /* width:height ratio 5:6 */
+  background: transparent; /* transparent card */
+  border: var(--card-border) solid #000; /* solid black border */
+  border-radius: var(--card-radius);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  align-items: stretch;
+  transition: transform 150ms ease, background 150ms ease, box-shadow 150ms ease;
+}
+
+.card img {
+  width: 100%;
+  height: auto;
+  flex: 0 0 60%;
+  object-fit: cover;
+  display: block;
+}
+
+.card .details {
+  padding: 0.5rem;
+  flex: 1 1 auto; /* take remaining space */
+  background: transparent;
+  color: #000;
+  font-size: 0.95rem;
+  overflow: auto;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.card .submit {
+  margin: 0.4rem auto;
+  padding: 0.45rem 1rem;
+  border: none;
+  background: #333;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 4px;
+  flex: 0 0 auto;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+/* Hover: lift the card up 3px and change interior color to red */
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  background: rgba(255, 77, 77, 0.04);
+}
+
+.card:hover .details {
+  background: var(--hover-red);
+  color: #fff;
+}
+
+.card:hover .submit {
+  background: #a10000;
+  transform: translateY(-1px);
+}
+
+/* Make sure the cards container responds on small screens */
+@media (max-width: 800px) {
+  .cards { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .card { max-width: 420px; }
+  nav { justify-content: center; }
+  nav ul { flex-direction: column; gap: .25rem; }
+  nav ul li { margin: 6px 0; }
+  nav ul li a { font-size: 16px; }
+  h1 { font-size: 1.6rem; }
+}
+
+@media (max-width: 480px) {
+  body { padding: 8px 6px; }
+  h1 { font-size: 1.4rem; padding: 0 .5rem; }
+  nav { padding: 8px 0; }
+  .cards { padding: .75rem; gap: .5rem; grid-template-columns: 1fr; }
+  .card { width: 100%; max-width: none; aspect-ratio: 5/6; }
+  nav ul li a::after { height: 3px; }
+}
+
+/* Improve nav touch targets */
+nav ul {
+  gap: 10px;
+  align-items: center;
+}
+nav ul li a {
+  padding: 10px 5px; /* larger tap area */
+}
+
+/* Sign-in header and logo (used only on sign.html) */
+.signin-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+.signin-header .logo {
+  width: 64px;
+  height: 64px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #00db07, var(--electric-blue));
+  color: #08121a;
+  font-weight: 800;
+  font-size: 1.2rem;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+}
+
+/* On sign-in page we want h1 visible and centered; reuse typing animation */
+.signin-header h1 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.6rem;
+  white-space: nowrap;
+  overflow: hidden;
+  width: 0ch; /* typing animation will expand */
+  border-right: .12em solid rgba(255,255,255,0.8);
+  animation: typingCycle 10s steps(var(--chars), end) infinite, blink-caret .75s step-end infinite;
+}
+
+@media (max-width: 480px) {
+  .signin-header .logo { width: 52px; height: 52px; font-size: 1rem; }
+  .signin-header h1 { font-size: 1.2rem; }
+}
+
+/* Data management page */
+.data-container {
+  padding: 2rem 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.data-form-section, .data-table-section {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  backdrop-filter: blur(6px);
+}
+
+.data-form-section h2, .data-table-section h2 {
+  margin-top: 0;
+  color: #000;
+  font-size: 1.4rem;
+}
+
+.data-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 0.3rem;
+  font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--electric-blue);
+  box-shadow: 0 0 0 3px rgba(46,163,255,0.1);
+}
+
+.form-submit {
+  padding: 0.7rem 1.2rem;
+  background: var(--electric-blue);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 260ms ease, transform 180ms ease;
+  align-self: flex-start;
+}
+
+.form-submit:hover {
+  background: #0066ff;
+  transform: translateY(-2px);
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.data-table thead {
+  background: #f0f0f0;
+}
+
+.data-table th {
+  padding: 0.8rem;
+  text-align: left;
+  font-weight: 600;
+  color: #222;
+  border-bottom: 2px solid #ddd;
+}
+
+.data-table td {
+  padding: 0.8rem;
+  border-bottom: 1px solid #eee;
+  color: #333;
+}
+
+.data-table tbody tr:hover {
+  background: #f9f9f9;
+}
+
+.btn-edit, .btn-delete {
+  padding: 0.4rem 0.8rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  margin-right: 0.4rem;
+  transition: background 200ms, transform 150ms;
+}
+
+.btn-edit {
+  background: var(--electric-blue);
+  color: #fff;
+}
+
+.btn-edit:hover {
+  background: #0066ff;
+  transform: scale(1.05);
+}
+
+.btn-delete {
+  background: #ff6b6b;
+  color: #fff;
+}
+
+.btn-delete:hover {
+  background: #ff4444;
+  transform: scale(1.05);
+}
+
+/* Modal for editing */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  animation: fadeIn 200ms ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-content {
+  background: #fff;
+  margin: 5% auto;
+  padding: 2rem;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+
+.modal-content h2 {
+  margin-top: 0;
+  color: #222;
+}
+
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 2rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: #000;
+}
+
+/* Contact page */
+.contact-container {
+  padding: 2rem 1rem;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 2rem;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 600px;
+  backdrop-filter: blur(6px);
+  color: #000;
+}
+
+.contact-card h2 {
+  margin-top: 0;
+  color: #222;
+}
+
+.contact-card > p {
+  color: #555;
+  margin-bottom: 1.5rem;
+}
+
+.contact-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.info-item h3 {
+  margin: 0 0 0.5rem 0;
+  color: var(--electric-blue);
+  font-size: 1rem;
+}
+
+.info-item p {
+  margin: 0;
+  color: #555;
+}
+
+.info-item a {
+  color: var(--electric-blue);
+  text-decoration: none;
+  transition: color 200ms;
+}
+
+.info-item a:hover {
+  color: #0066ff;
+  text-decoration: underline;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (max-width: 800px) {
+  .data-form { grid-template-columns: 1fr; }
+  .data-form-section, .data-table-section { padding: 1rem; }
+  .contact-info { grid-template-columns: 1fr; }
+}
+
+/* Sign-in page styles */
+.signin-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  /* dark -> light slow background for sign-in area */
+  background: linear-gradient(120deg, #07111b 0%, #0f2433 40%, #1b3b55 70%, #2b5478 100%);
+  background-size: 400% 400%;
+  animation: signBgShift 20s ease-in-out infinite;
+}
+
+@keyframes signBgShift {
+  0% { background-position: 0% 50%; filter: brightness(0.7); }
+  50% { background-position: 100% 50%; filter: brightness(1); }
+  100% { background-position: 0% 50%; filter: brightness(0.7); }
+}
+
+.signin-card {
+  width: 100%;
+  max-width: 420px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.55);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  backdrop-filter: blur(6px);
+}
+
+/* small shake for incorrect login */
+.signin-card.shake {
+  animation: shake 360ms linear;
+}
+@keyframes shake {
+  10% { transform: translateX(-6px); }
+  30% { transform: translateX(6px); }
+  50% { transform: translateX(-4px); }
+  70% { transform: translateX(4px); }
+  100% { transform: translateX(0); }
+}
+
+.signin-card h2 { margin: 0 0 0.4rem 0; color: #fff; font-size: 1.4rem; }
+.signin-card label { font-size: 0.9rem; color: #dfefff; margin-top: 0.4rem; }
+.signin-card input {
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.02);
+  color: #fff;
+  outline: none;
+}
+.signin-card input::placeholder { color: rgba(255,255,255,0.5); }
+.signin-card input:focus { box-shadow: 0 0 0 6px rgba(46,163,255,0.06); border-color: var(--electric-blue); }
+
+.signin-btn {
+  margin-top: 0.6rem;
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  color: #fff;
+  font-weight: 700;
+  background: linear-gradient(90deg, #28c76f 0%, #00db07 100%);
+  transition: background 260ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+/* hover: animate from green to blue + zoom in/out (pulse) */
+.signin-btn:hover {
+  background: linear-gradient(90deg, var(--electric-blue) 0%, #0066ff 100%);
+  animation: btnPulse 800ms infinite alternate;
+  box-shadow: 0 10px 30px rgba(46,163,255,0.18);
+}
+
+@keyframes btnPulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+
+/* Accessibility: reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  .signin-wrapper { animation: none; }
+  .signin-btn:hover { animation: none; transform: none; }
+}
+
+@media (max-width: 480px) {
+  .signin-card { padding: 1.2rem; }
+  .signin-card h2 { font-size: 1.2rem; }
+}
